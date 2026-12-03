@@ -50,9 +50,11 @@ ax[1].set_title("MSE pe iteratii")
 
 plt.show()
 
-print("MSE final:" , model.history[-1])
-ax[1].plot(model.history)
-ax[1].set_yscale("log")
-model=LinearRegression(lr=0.01)
+print("MSE final:", model.history[-1])
+
+for lr in [0.01, 0.1, 0.5, 1.1]:
+    m = LinearRegression(lr=lr)
+    m.fit(X, y)
+    print("lr =", lr, "| w =", m.w, "| b =", m.b, "| MSE final =", m.history[-1])
 
 
