@@ -1,2 +1,2 @@
 # ml-from-scratch
-Classic ML algorithms implementez from scratch with NumPy
+Classic ML algorithms implemented from scratch with NumPy
