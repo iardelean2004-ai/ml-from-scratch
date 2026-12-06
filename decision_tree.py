@@ -73,4 +73,17 @@ for depth in [1, 3, 6, 12]:
     acc_train= np.mean(tree.predict(X_train)==y_train)
     acc_test= np.mean(tree.predict(X_test)==y_test)
     print("max_depth=", depth, "|train=", acc_train, "|test=", acc_test)
-    
+from sklearn.tree import DecisionTreeClassifier
+print("---scikit-learn---")
+for depth in [1, 3, 6, 12]:
+    sk=DecisionTreeClassifier(max_depth=depth, criterion="gini", random_state=42)
+    sk.fit(X_train, y_train)
+    acc_train=np.mean(sk.predict(X_train)== y_train)
+    acc_test=np.mean(sk.predict(X_test)== y_test)
+    print("max_depth=", depth, "|train=", acc_train, "|test=", acc_test)
+from sklearn.model_selection import cross_val_score
+print("---cross-validation (5 fold)---")
+for depth in [1, 2, 3, 4, 6, 8, 12]:
+    sk=DecisionTreeClassifier(max_depth=depth, random_state=42)
+    scores= cross_val_score(sk, X, y, cv=5)
+    print("max_depth=", depth, "|medie=", round(scores.mean(), 3), "|std=", round(scores.std(), 3))
