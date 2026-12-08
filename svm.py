@@ -43,4 +43,24 @@ for C in [0.01, 0.1, 1, 10]:
     acc_train= np.mean(sk.predict(X_train)== y_train)
     acc_test=np.mean(sk.predict(X_test)== y_test)
     print("C=", C, "|train=", acc_train, "|test=", acc_test, "|w=", sk.coef_[0], "|vectori suport=", len(sk.support_))
-        
+np.random.seed(1)
+X2=np.random.randn(400,2)
+y2=np.where(X2[:, 0]**2 + X2[:, 1]**2 < 1.5, 1, -1)
+X2_train, y2_train= X2[:300], y2[:300]
+X2_test, y2_test= X2[300:], y2[300:]
+
+svm_lin=LinearSVM(C=10)
+svm_lin.fit(X2_train, y2_train)
+print(" --- date in cerc ---")
+print("SVM liniar pe (x1,x2). |test=", np.mean(svm_lin.predict(X2_test)== y2_test))
+
+def add_r2(X):
+    return np.c_[X,X[:, 0]**2 + X[:, 1]**2]
+svm_r2 = LinearSVM(C=100, lr=0.01, n_iters=5000)
+svm_r2.fit(add_r2(X2_train), y2_train)
+print("SVM liniar pe (x1, x2, r2) | test =", np.mean(svm_r2.predict(add_r2(X2_test)) == y2_test))
+
+from sklearn.svm import SVC
+rbf = SVC(kernel="rbf", C=1, gamma="scale")
+rbf.fit(X2_train, y2_train)
+print("SVC kernel RBF             | test =", np.mean(rbf.predict(X2_test) == y2_test))
